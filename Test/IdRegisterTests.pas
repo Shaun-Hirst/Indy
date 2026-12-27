@@ -44,7 +44,15 @@ uses
   IdTestSMTPServer,
   IdTestHttpServer,
   IdTestTrivialFTP,
-  IdTestVCard;
+  IdTestVCard,
+  IdTestAuthentication,
+  IdTestDateTimeStamp,
+  IdTestEMailAddress,
+  IdTestFTPCommon,
+  IdTestIMAP4Response,
+  IdTestMessageParts,
+  IdTestTelnet,
+  IdTestZLibCompressor;
 
 implementation
 
