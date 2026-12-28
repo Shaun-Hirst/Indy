@@ -26,6 +26,7 @@ type
     procedure TearDown; override;
   published
     procedure TestHeaderFields;
+    procedure TestHeaderFieldsWithBrackets;
     procedure TestValueWithSpecialChars;
     procedure TestNonLiteralValues;
     procedure TestEnvelope;
@@ -116,6 +117,27 @@ begin
   CheckValue(cField, 'FLAGS (\Answered \Seen) UID 10990 ' + cField + ' ' + Literal(cValue), cValue);
   CheckValue(cField, cField + ' ' + Literal(cValue) + ' UID 10990', cValue);
   CheckValue(cField, cField + ' ' + Literal(''), '');
+end;
+
+procedure TIdTestIMAP4Response.TestHeaderFieldsWithBrackets;
+
+  // a field name can have a closing bracket in it, which does not end the section
+  procedure CheckFields(const AFields: string);
+  const
+    cValue = 'To: a@domain.example' + EOL + EOL;
+  var
+    LField: string;
+  begin
+    LField := 'BODY[HEADER.FIELDS (' + AFields + ')]';
+    CheckValue(LField, 'UID 10990 ' + LField + ' ' + Literal(cValue), cValue);
+  end;
+
+begin
+  CheckFields('"SUBJECT" TO');
+  CheckFields('"X]Y" TO');
+  CheckFields('"X] Y" TO');
+  CheckFields('"X\"]Y" TO');
+  CheckFields('X]Y TO');
 end;
 
 procedure TIdTestIMAP4Response.TestValueWithSpecialChars;
